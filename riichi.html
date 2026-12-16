@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>リーチのルール | 何待ち？</title>
+<meta name="description" content="リーチをかけられる条件、宣言のしかた、一発・裏ドラ・ダブルリーチ、リーチ後にできないこと、ノーテンリーチの扱いまでを、例の手牌つきで説明します。">
+<meta name="theme-color" content="#edf1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1310" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nanimachi.net/riichi.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"何待ち？","item":"https://nanimachi.net/"},{"@type":"ListItem","position":2,"name":"解説の一覧","item":"https://nanimachi.net/learn.html"},{"@type":"ListItem","position":3,"name":"リーチのルール","item":"https://nanimachi.net/riichi.html"}]}</script>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="何待ち？">
+<meta property="og:title" content="リーチのルール | 何待ち？">
+<meta property="og:description" content="リーチをかけられる条件、宣言のしかた、一発・裏ドラ・ダブルリーチ、リーチ後にできないこと、ノーテンリーチの扱いまでを、例の手牌つきで説明します。">
+<meta property="og:url" content="https://nanimachi.net/riichi.html">
+<meta property="og:image" content="https://nanimachi.net/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){var k='nm-ga-off',s=location.search,m=/[?&]ga=(off|on)(?=&|$)/.exec(s),off=false;
+try{if(m){if(m[1]==='off')localStorage.setItem(k,'1');else localStorage.removeItem(k);}off=localStorage.getItem(k)==='1';}catch(e){}
+window['ga-disable-G-SQBR6QXW86']=off;window.nmGa={off:off,mark:m?m[1]:''};
+if(off)document.documentElement.setAttribute('data-ga','off');
+if(m)try{history.replaceState(history.state,'',location.pathname+s.replace(/([?&])ga=(?:off|on)(&|$)/,function(x,a,b){return b?a:''}).replace(/^\?$/,'')+location.hash);}catch(e){}})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],wait_for_update:500});
+gtag('js',new Date());
+gtag('config','G-SQBR6QXW86');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQBR6QXW86"></script>
+<meta name="google-adsense-account" content="ca-pub-5521107706403454">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5521107706403454" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+/* 解説ページ（使い方・プライバシーポリシーなど）の見た目。アプリと同じ配色 */
+:root {
+  --ground: #edf1ec;
+  --surface: #fafbf8;
+  --surface-2: #e5eae4;
+  --ink: #15201b;
+  --muted: #56655e;
+  --line: #cfd8d0;
+  --accent: #1c5a47;
+  --accent-soft: #d5e8df;
+  --warn: #a8660f;
+  --warn-soft: #f7ead2;
+  --font-ui: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
+  --font-brand: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Kosugi Maru', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0c1310;
+    --surface: #141d19;
+    --surface-2: #1c2823;
+    --ink: #e2ebe6;
+    --muted: #93a49c;
+    --line: #2b3a33;
+    --accent: #8fe3bd;
+    --accent-soft: #16302708;
+    --warn: #e8b567;
+    --warn-soft: #2a2115;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.85;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+
+/* ヘッダー */
+.ph {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 8px max(12px, env(safe-area-inset-left, 0px));
+}
+.ph-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ph-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.ph-brand img { width: 30px; height: 30px; border-radius: 8px; }
+.ph-brand b { font-family: var(--font-brand); font-size: 17px; font-weight: 900; letter-spacing: 0.02em; }
+.ph nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.ph nav a {
+  text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--ink);
+  padding: 5px 10px; border-radius: 999px; background: var(--surface-2);
+}
+.ph nav a[aria-current='page'] { background: var(--accent); color: var(--surface); }
+.ph nav a.go { background: var(--accent); color: var(--surface); }
+
+/* 本文 */
+.pg { max-width: 720px; margin: 0 auto; padding: 18px max(14px, env(safe-area-inset-left, 0px)) 40px; }
+.pg h1 {
+  font-family: var(--font-brand); font-size: 25px; font-weight: 900; line-height: 1.4;
+  margin: 6px 0 4px; color: var(--accent);
+}
+.lead { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+.pg h2 {
+  font-family: var(--font-brand); font-size: 19px; font-weight: 900; line-height: 1.5;
+  margin: 34px 0 10px; padding-left: 11px; border-left: 4px solid var(--accent);
+}
+.pg h3 { font-size: 15.5px; margin: 22px 0 6px; }
+.pg p { margin: 0 0 14px; }
+.pg ul, .pg ol { margin: 0 0 16px; padding-left: 1.4em; }
+.pg li { margin-bottom: 7px; }
+.pg small { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+
+/* 手順 */
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 14px; }
+.step > h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; font-size: 16px; }
+.step .num {
+  flex: none; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%;
+  background: #C4302B; color: #fff; font-size: 14px; font-weight: 800; line-height: 1;
+}
+.step p:last-child, .step ul:last-child { margin-bottom: 0; }
+figure { margin: 12px 0 14px; }
+figure img {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2);
+}
+figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.mark { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+  background: #C4302B; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; vertical-align: -3px; }
+
+/* 注意書き */
+.note { background: var(--warn-soft); border-radius: 12px; padding: 12px 15px; margin: 0 0 16px; font-size: 14px; }
+.note b { color: var(--warn); }
+.ok-note { background: var(--accent-soft); border-radius: 12px; padding: 12px 15px; margin: 0 0 16px; font-size: 14px; }
+@media (prefers-color-scheme: dark) { .ok-note { background: #17302a; } }
+
+/* 表 */
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+td:first-child { width: 34%; font-weight: 700; }
+
+/* アプリへ戻る大きいボタン */
+.cta { display: block; text-align: center; text-decoration: none; margin: 26px 0 8px;
+  padding: 14px; border-radius: 14px; background: var(--accent); color: var(--surface); font-weight: 800; font-size: 16px; }
+@media (prefers-color-scheme: dark) { .cta { color: #0c1310; } }
+
+/* フッター */
+.pf { border-top: 1px solid var(--line); background: var(--surface); padding: 18px max(14px, env(safe-area-inset-left, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)); }
+.pf-in { max-width: 720px; margin: 0 auto; }
+.pf nav { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.pf nav a { font-size: 13px; }
+.pf small { color: var(--muted); font-size: 12px; }
+
+/* できること: 見出しのアイコン、2枚ならべ */
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; margin: 0 0 14px; }
+.feat > h3 { display: flex; align-items: baseline; gap: 9px; margin: 0 0 8px; font-size: 16.5px; }
+.feat > h3 .num {
+  flex: none; display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 12px; font-weight: 800;
+}
+.feat p:last-child, .feat ul:last-child, .feat figure:last-child { margin-bottom: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
+.pair figure { margin: 0; }
+.pair figcaption { margin-top: 5px; font-size: 12px; }
+@media (max-width: 460px) { .pair { grid-template-columns: 1fr; } }
+
+/* ---- v0.38: 解説ページを増やしたときの部品 ---- */
+/* 式（基本点 = 符 × 2^(翻+2) など） */
+.formula { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: center; font-weight: 800; font-size: 16px; }
+/* 役の早見表（役・門前・鳴き）と、刻子・槓子の符の表: 数字の列は狭く・真ん中に */
+table.yk td:first-child, table.fu td:first-child, table.cmp td:first-child { width: auto; }
+table.yk td:not(:first-child), table.yk th:not(:first-child),
+table.fu td:not(:first-child), table.fu th:not(:first-child) { width: 4.6em; text-align: center; font-weight: 700; }
+table.cmp td, table.cmp th { text-align: center; white-space: nowrap; padding: 8px 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-weight: 700; white-space: nowrap; }
+/* 点数の早見表（横にはみ出すときは表だけ横に動かせる） */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; }
+table.pts { font-size: 13px; font-variant-numeric: tabular-nums; margin: 0; min-width: 330px; }
+table.pts th, table.pts td { text-align: center; padding: 7px 4px; white-space: nowrap; }
+table.pts td:first-child { width: auto; }
+table.pts tr > th:first-child { color: var(--ink); }
+table.pts td.mg { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+table.pts td.na { color: var(--muted); opacity: .55; }
+table.pts .t2 { display: inline-block; line-height: 1.35; }
+.mg-key { background: var(--accent-soft); color: var(--accent); font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+@media (prefers-color-scheme: dark) { table.pts td.mg, .mg-key { background: #17302a; } }
+/* 解説の一覧のカード */
+.cards { display: grid; gap: 10px; margin: 0 0 18px; }
+.card { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 15px; }
+.card b { display: block; font-size: 16px; color: var(--accent); margin-bottom: 2px; }
+.card span { display: block; font-size: 13px; color: var(--muted); line-height: 1.7; }
+/* ページの下の「ほかの解説」 */
+.rel { margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.rel-h { font-weight: 800; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.rel-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.rel-pn a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 700; color: var(--ink); }
+.rel-pn a small { display: block; font-weight: 500; }
+.rel-next { text-align: right; }
+.rel-all { display: flex; flex-wrap: wrap; gap: 6px; }
+.rel-all a { font-size: 12.5px; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+/* 撮り方のコツ: 読み取り枠の見本（牌の絵で作る。写真は使わない） */
+.mock { margin: 10px 0 16px; }
+.mock-frame { position: relative; display: flex; align-items: center; justify-content: center; min-height: 92px; padding: 16px 10px;
+  border-radius: 14px; background: #1e5446; overflow: hidden; }
+.mock-frame::before { content: ''; position: absolute; inset: 8px; border: 2px solid rgb(255 255 255 / .9); border-radius: 10px; }
+.mock-frame .tiles { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; width: 90%; margin: 0; vertical-align: 0; }
+.mock-frame .ti { width: 100%; }
+.mock.small .mock-frame .tiles { width: 42%; }
+.mock.tilt .mock-frame .tiles { width: 78%; transform: rotate(-9deg); }
+.mock-cap { margin: 6px 2px 0 !important; font-size: 13.5px; }
+.mock.ok .mock-cap b { color: var(--accent); }
+.mock.ng .mock-cap b { color: #C4302B; }
+/* v0.50: 待ちの練習問題（build.mjs の quizHTML が作る）。問題の牌は画面の幅に合わせて縮める（13枚で 320px でもはみ出さない） */
+.qz { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px 12px; margin: 0 0 14px; }
+.qz > h2 { margin: 12px 0 8px; font-size: 17px; }
+.qz-hand { margin: 0 0 10px !important; }
+.qz-hand .tiles { display: flex; gap: 2px; width: 100%; max-width: 420px; margin: 0; vertical-align: 0; }
+.qz-hand .ti { flex: 1 1 0; min-width: 0; width: auto; max-width: 30px; }
+.qz-ans > summary { display: inline-block; cursor: pointer; list-style: none; padding: 5px 14px; border-radius: 999px;
+  background: var(--accent); color: var(--surface); font-weight: 800; font-size: 14px; }
+.qz-ans > summary::-webkit-details-marker { display: none; }
+.qz-ans[open] > summary { background: var(--surface-2); color: var(--ink); }
+.qz-ans h3 { margin: 14px 0 4px; font-size: 14.5px; color: var(--muted); }
+.qz-w { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 4px !important; font-size: 16px; }
+.qz-w b { color: var(--accent); }
+.qz-w .tiles { margin: 0; }
+.qz-sh, .qz-fm { list-style: none; padding-left: 0 !important; margin-bottom: 6px !important; }
+.qz-sh li, .qz-fm li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-bottom: 4px; font-size: 14px; }
+.qz-sh li b { min-width: 4.5em; }
+.qz-sh .tiles, .qz-fm .tiles { margin: 0; }
+.qz-to { color: var(--muted); }
+.qz-ans p:last-child { margin-bottom: 0; }
+/* v0.51: 運営者情報の表・更新履歴 */
+.info { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.info th, .info td { text-align: left; vertical-align: top; padding: 9px 12px; border-top: 1px solid var(--line); }
+.info tr:first-child th, .info tr:first-child td { border-top: 0; }
+.info th { width: 7.5em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.log { display: grid; gap: 12px; margin: 0 0 18px; }
+.log-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 15px 6px; }
+.log-item > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 10px 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.log-ver { font-family: var(--font-ui); font-size: 13px; font-weight: 800; color: var(--surface); background: var(--accent); border-radius: 999px; padding: 1px 10px; }
+.log-item ul { margin-bottom: 8px; }
+
+.sis-card,.sis-card:visited,.sis-card:hover{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;text-align:left}.sis-card img{flex:none;display:block;width:40px;height:40px;border-radius:22%}.sis-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}.sis-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sis-n b{font-size:14px;font-weight:800;color:var(--ink)}.sis-n em{font-style:normal;font-size:10px;font-weight:700;line-height:1.6;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:0 7px}.sis-t small{font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}.sis-go{flex:none;width:16px;height:16px;color:var(--muted)}
+.pf-sis { margin: 4px 0 12px; }
+.tiles { display: inline-flex; gap: 2px; vertical-align: -7px; margin: 0 3px; }
+.ti { width: 25px; height: auto; filter: drop-shadow(0 1px 1px rgb(21 32 27 / .22)); }
+.hand { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="ph"><div class="ph-in">
+<a class="ph-brand" href="./"><img src="icon-180.png" width="30" height="30" alt=""><b>何待ち？</b></a>
+<nav><a href="features.html">できること</a><a href="help.html">使い方</a><a href="learn.html" aria-current="page">解説</a><a class="go" href="./">アプリ</a></nav>
+</div></header>
+<main class="pg">
+<h1>リーチのルール</h1>
+<p class="lead">リーチは、門前（鳴いていない手）でテンパイしたときに「あと1枚でアガリです」と宣言する役です。役がない手でもリーチをかければアガれるので、いちばんよく使われる役でもあります。条件・宣言のしかた・リーチのあとに守ることを、順に説明します。</p>
+
+<h2>リーチをかけられる条件</h2>
+<ol>
+<li><b>門前であること</b>…チー・ポン・明カンをしていないこと。暗カンは門前のまま扱うので、暗カンしていてもリーチできます。</li>
+<li><b>テンパイしていること</b>…あと1枚でアガリの形になっていること。役がなくてもかまいません（リーチそのものが1翻の役になるため）。</li>
+<li><b>1,000点を出せること</b>…リーチには1,000点の供託が要ります。持ち点が1,000点未満のときはリーチできないルールが一般的です。</li>
+<li><b>自分のツモがまだ残っていること</b>…山の残りが少なく、もう自分のツモ番が来ないときはリーチできません（一般には山の残りが4枚以上）。</li>
+</ol>
+<p class="hand">例（ツモったあとの14枚）: <span class="tiles"><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><text x="15" y="11.5" font-size="13" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#1E232B" text-anchor="middle" dominant-baseline="central">二</text><text x="15" y="29" font-size="15.5" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#C4302B" text-anchor="middle" dominant-baseline="central">萬</text></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><text x="15" y="11.5" font-size="13" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#1E232B" text-anchor="middle" dominant-baseline="central">三</text><text x="15" y="29" font-size="15.5" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#C4302B" text-anchor="middle" dominant-baseline="central">萬</text></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><text x="15" y="11.5" font-size="13" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#1E232B" text-anchor="middle" dominant-baseline="central">四</text><text x="15" y="29" font-size="15.5" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#C4302B" text-anchor="middle" dominant-baseline="central">萬</text></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><circle cx="8.2" cy="9" r="4.21" fill="none" stroke="#1F4E98" stroke-width="1.37"/><circle cx="8.2" cy="9" r="1.96" fill="#1F4E98"/><circle cx="8.2" cy="9" r="0.69" fill="#FBF8EE"/><circle cx="21.8" cy="9" r="4.21" fill="none" stroke="#167A4C" stroke-width="1.37"/><circle cx="21.8" cy="9" r="1.96" fill="#167A4C"/><circle cx="21.8" cy="9" r="0.69" fill="#FBF8EE"/><circle cx="15" cy="20" r="4.21" fill="none" stroke="#C4302B" stroke-width="1.37"/><circle cx="15" cy="20" r="1.96" fill="#C4302B"/><circle cx="15" cy="20" r="0.69" fill="#FBF8EE"/><circle cx="8.2" cy="31" r="4.21" fill="none" stroke="#167A4C" stroke-width="1.37"/><circle cx="8.2" cy="31" r="1.96" fill="#167A4C"/><circle cx="8.2" cy="31" r="0.69" fill="#FBF8EE"/><circle cx="21.8" cy="31" r="4.21" fill="none" stroke="#1F4E98" stroke-width="1.37"/><circle cx="21.8" cy="31" r="1.96" fill="#1F4E98"/><circle cx="21.8" cy="31" r="0.69" fill="#FBF8EE"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><circle cx="9" cy="7.6" r="3.7" fill="none" stroke="#167A4C" stroke-width="1.2"/><circle cx="9" cy="7.6" r="1.72" fill="#167A4C"/><circle cx="9" cy="7.6" r="0.6" fill="#FBF8EE"/><circle cx="21" cy="7.6" r="3.7" fill="none" stroke="#167A4C" stroke-width="1.2"/><circle cx="21" cy="7.6" r="1.72" fill="#167A4C"/><circle cx="21" cy="7.6" r="0.6" fill="#FBF8EE"/><circle cx="9" cy="21" r="3.7" fill="none" stroke="#C4302B" stroke-width="1.2"/><circle cx="9" cy="21" r="1.72" fill="#C4302B"/><circle cx="9" cy="21" r="0.6" fill="#FBF8EE"/><circle cx="21" cy="21" r="3.7" fill="none" stroke="#C4302B" stroke-width="1.2"/><circle cx="21" cy="21" r="1.72" fill="#C4302B"/><circle cx="21" cy="21" r="0.6" fill="#FBF8EE"/><circle cx="9" cy="32" r="3.7" fill="none" stroke="#C4302B" stroke-width="1.2"/><circle cx="9" cy="32" r="1.72" fill="#C4302B"/><circle cx="9" cy="32" r="0.6" fill="#FBF8EE"/><circle cx="21" cy="32" r="3.7" fill="none" stroke="#C4302B" stroke-width="1.2"/><circle cx="21" cy="32" r="1.72" fill="#C4302B"/><circle cx="21" cy="32" r="0.6" fill="#FBF8EE"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><circle cx="6.8" cy="5.8" r="3.18" fill="none" stroke="#167A4C" stroke-width="1.04"/><circle cx="6.8" cy="5.8" r="1.48" fill="#167A4C"/><circle cx="6.8" cy="5.8" r="0.52" fill="#FBF8EE"/><circle cx="15" cy="9" r="3.18" fill="none" stroke="#167A4C" stroke-width="1.04"/><circle cx="15" cy="9" r="1.48" fill="#167A4C"/><circle cx="15" cy="9" r="0.52" fill="#FBF8EE"/><circle cx="23.2" cy="12.2" r="3.18" fill="none" stroke="#167A4C" stroke-width="1.04"/><circle cx="23.2" cy="12.2" r="1.48" fill="#167A4C"/><circle cx="23.2" cy="12.2" r="0.52" fill="#FBF8EE"/><circle cx="9" cy="23.2" r="3.44" fill="none" stroke="#C4302B" stroke-width="1.12"/><circle cx="9" cy="23.2" r="1.6" fill="#C4302B"/><circle cx="9" cy="23.2" r="0.56" fill="#FBF8EE"/><circle cx="21" cy="23.2" r="3.44" fill="none" stroke="#C4302B" stroke-width="1.12"/><circle cx="21" cy="23.2" r="1.6" fill="#C4302B"/><circle cx="21" cy="23.2" r="0.56" fill="#FBF8EE"/><circle cx="9" cy="33" r="3.44" fill="none" stroke="#C4302B" stroke-width="1.12"/><circle cx="9" cy="33" r="1.6" fill="#C4302B"/><circle cx="9" cy="33" r="0.56" fill="#FBF8EE"/><circle cx="21" cy="33" r="3.44" fill="none" stroke="#C4302B" stroke-width="1.12"/><circle cx="21" cy="33" r="1.6" fill="#C4302B"/><circle cx="21" cy="33" r="0.56" fill="#FBF8EE"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="13.35" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#1F4E98"/><rect x="12.9" y="4.05" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="10.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="16.95" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="15" y1="5.55" x2="15" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="12" x2="15" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="7.35" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="6.9" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="6.9" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="6.9" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="9" y1="23.55" x2="9" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="9" y1="30" x2="9" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="19.35" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="18.9" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="18.9" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="18.9" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="21" y1="23.55" x2="21" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="21" y1="30" x2="21" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="7.35" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="6.9" y="4.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="6.9" y="10.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="6.9" y="16.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="9" y1="5.55" x2="9" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="9" y1="12" x2="9" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="19.35" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#1F4E98"/><rect x="18.9" y="4.05" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="18.9" y="10.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="18.9" y="16.95" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="21" y1="5.55" x2="21" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="21" y1="12" x2="21" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="7.35" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#1F4E98"/><rect x="6.9" y="22.05" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="6.9" y="28.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="6.9" y="34.95" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="9" y1="23.55" x2="9" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="9" y1="30" x2="9" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="19.35" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="18.9" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="18.9" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="18.9" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="21" y1="23.55" x2="21" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="21" y1="30" x2="21" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="5.55" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="5.1" y="4.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="10.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="16.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="5.55" x2="7.2" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="12" x2="7.2" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#1F4E98"/><rect x="12.9" y="4.05" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="10.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="16.95" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="15" y1="5.55" x2="15" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="12" x2="15" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="20.7" y="4.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="10.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="16.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="22.8" y1="5.55" x2="22.8" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="12" x2="22.8" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="5.1" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="23.55" x2="7.2" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="30" x2="7.2" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#1F4E98"/><rect x="12.9" y="22.05" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="28.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="34.95" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="15" y1="23.55" x2="15" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="30" x2="15" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="20.7" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="22.8" y1="23.55" x2="22.8" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="30" x2="22.8" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="13.35" y="2.5" width="3.3" height="9.4" rx="1.4" fill="#C4302B"/><rect x="12.9" y="2.3" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="6.7" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="11.1" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="3.8" x2="15" y2="6.2" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="8.2" x2="15" y2="10.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="16.5" width="3.3" height="9.4" rx="1.4" fill="#167A4C"/><rect x="5.1" y="16.3" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="20.7" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="25.1" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="17.8" x2="7.2" y2="20.2" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="22.2" x2="7.2" y2="24.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="16.5" width="3.3" height="9.4" rx="1.4" fill="#1F4E98"/><rect x="12.9" y="16.3" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="20.7" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="25.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="15" y1="17.8" x2="15" y2="20.2" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="22.2" x2="15" y2="24.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="16.5" width="3.3" height="9.4" rx="1.4" fill="#167A4C"/><rect x="20.7" y="16.3" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="20.7" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="25.1" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="22.8" y1="17.8" x2="22.8" y2="20.2" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="22.2" x2="22.8" y2="24.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="27.9" width="3.3" height="9.4" rx="1.4" fill="#167A4C"/><rect x="5.1" y="27.7" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="32.1" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="36.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="29.2" x2="7.2" y2="31.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="33.6" x2="7.2" y2="36" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="27.9" width="3.3" height="9.4" rx="1.4" fill="#1F4E98"/><rect x="12.9" y="27.7" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="32.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="12.9" y="36.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="15" y1="29.2" x2="15" y2="31.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="33.6" x2="15" y2="36" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="27.9" width="3.3" height="9.4" rx="1.4" fill="#167A4C"/><rect x="20.7" y="27.7" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="32.1" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="20.7" y="36.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="22.8" y1="29.2" x2="22.8" y2="31.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="33.6" x2="22.8" y2="36" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="3.95" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="3.5" y="4.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="3.5" y="10.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="3.5" y="16.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="5.6" y1="5.55" x2="5.6" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="5.6" y1="12" x2="5.6" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><g transform="rotate(22 11.6 11)"><rect x="9.95" y="4.1" width="3.3" height="13.8" rx="1.4" fill="#1F4E98"/><rect x="9.5" y="3.9" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="9.5" y="10.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="9.5" y="17.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="11.6" y1="5.4" x2="11.6" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="11.6" y1="12" x2="11.6" y2="16.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></g><g transform="rotate(-22 18.4 11)"><rect x="16.75" y="4.1" width="3.3" height="13.8" rx="1.4" fill="#1F4E98"/><rect x="16.3" y="3.9" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="16.3" y="10.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="16.3" y="17.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="18.4" y1="5.4" x2="18.4" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="18.4" y1="12" x2="18.4" y2="16.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></g><rect x="22.75" y="4.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="22.3" y="4.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="22.3" y="10.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="22.3" y="16.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="24.4" y1="5.55" x2="24.4" y2="10" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="24.4" y1="12" x2="24.4" y2="16.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="3.95" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="3.5" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="3.5" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="3.5" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="5.6" y1="23.55" x2="5.6" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="5.6" y1="30" x2="5.6" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><g transform="rotate(-22 11.6 29)"><rect x="9.95" y="22.1" width="3.3" height="13.8" rx="1.4" fill="#1F4E98"/><rect x="9.5" y="21.9" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="9.5" y="28.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="9.5" y="35.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="11.6" y1="23.4" x2="11.6" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="11.6" y1="30" x2="11.6" y2="34.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></g><g transform="rotate(22 18.4 29)"><rect x="16.75" y="22.1" width="3.3" height="13.8" rx="1.4" fill="#1F4E98"/><rect x="16.3" y="21.9" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="16.3" y="28.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="16.3" y="35.1" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="18.4" y1="23.4" x2="18.4" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="18.4" y1="30" x2="18.4" y2="34.6" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></g><rect x="22.75" y="22.25" width="3.3" height="13.5" rx="1.4" fill="#167A4C"/><rect x="22.3" y="22.05" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="22.3" y="28.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="22.3" y="34.95" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="24.4" y1="23.55" x2="24.4" y2="28" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="24.4" y1="30" x2="24.4" y2="34.45" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="5.55" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="3" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="7.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="12" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="4.5" x2="7.2" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="9" x2="7.2" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="3" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="7.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="12" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="4.5" x2="15" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="9" x2="15" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="3" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="7.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="12" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="4.5" x2="22.8" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="9" x2="22.8" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="15" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="19.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="24" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="16.5" x2="7.2" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="21" x2="7.2" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="15" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="19.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="24" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="16.5" x2="15" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="21" x2="15" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="15" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="19.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="24" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="16.5" x2="22.8" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="21" x2="22.8" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="27" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="31.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="36" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="28.5" x2="7.2" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="33" x2="7.2" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="27" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="31.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="36" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="28.5" x2="15" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="33" x2="15" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="27" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="31.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="36" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="28.5" x2="22.8" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="33" x2="22.8" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><rect x="5.55" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="3" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="7.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="12" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="4.5" x2="7.2" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="9" x2="7.2" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="3" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="7.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="12" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="4.5" x2="15" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="9" x2="15" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="3.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="3" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="7.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="12" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="4.5" x2="22.8" y2="7" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="9" x2="22.8" y2="11.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="15" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="19.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="24" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="16.5" x2="7.2" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="21" x2="7.2" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="15" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="19.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="24" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="16.5" x2="15" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="21" x2="15" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="15.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="15" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="19.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="24" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="16.5" x2="22.8" y2="19" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="21" x2="22.8" y2="23.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="5.55" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#167A4C"/><rect x="5.1" y="27" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="31.5" width="4.2" height="1" rx="0.5" fill="#167A4C"/><rect x="5.1" y="36" width="4.2" height="1" rx="0.5" fill="#167A4C"/><line x1="7.2" y1="28.5" x2="7.2" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="7.2" y1="33" x2="7.2" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="13.35" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#C4302B"/><rect x="12.9" y="27" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="31.5" width="4.2" height="1" rx="0.5" fill="#C4302B"/><rect x="12.9" y="36" width="4.2" height="1" rx="0.5" fill="#C4302B"/><line x1="15" y1="28.5" x2="15" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="15" y1="33" x2="15" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><rect x="21.15" y="27.2" width="3.3" height="9.6" rx="1.4" fill="#1F4E98"/><rect x="20.7" y="27" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="31.5" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><rect x="20.7" y="36" width="4.2" height="1" rx="0.5" fill="#1F4E98"/><line x1="22.8" y1="28.5" x2="22.8" y2="31" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/><line x1="22.8" y1="33" x2="22.8" y2="35.5" stroke="#FBF8EE" stroke-width="0.55" opacity="0.8"/></svg><svg class="ti" viewBox="0 0 30 43" aria-hidden="true"><rect x="0" y="3" width="30" height="40" rx="4" fill="#dc9f37"/><rect x="0" y="0" width="30" height="40" rx="4" fill="#fbf8ee"/><text x="15" y="20.5" font-size="21" font-family="'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif" font-weight="800" fill="#1E232B" text-anchor="middle" dominant-baseline="central">北</text></svg></span></p>
+<p>北を切れば、残りの13枚は2索・5索の両面待ちのテンパイなので、北を横にしてリーチできます。9索を切ると、まだテンパイではないのでリーチできません。<b>切る前の14枚ではなく、切ったあとの13枚がテンパイかどうか</b>を確かめてから宣言します。</p>
+
+<h2>宣言のしかた</h2>
+<ol>
+<li>「リーチ」と声に出します。</li>
+<li>切る牌（宣言牌）を<b>横向き</b>にして河に置きます。</li>
+<li>1,000点棒を自分の前（卓の中央寄り）に出します。これを<b>供託</b>と呼びます。</li>
+</ol>
+<p>宣言牌でほかの人にロンされたときは、リーチは成立していない扱いになり、1,000点は出さなくてよいルールが一般的です。供託の1,000点は、次にアガった人がまとめて受け取ります。流局したときは、そのまま次の局へ持ち越します。</p>
+
+<h2>リーチでつく役</h2>
+<table class="cmp">
+<tr><th>役</th><th>翻数</th><th>条件</th></tr>
+<tr><td>リーチ</td><td>1翻</td><td>門前でテンパイして宣言する。</td></tr>
+<tr><td>一発</td><td>1翻</td><td>リーチ後、次の自分のツモまで（1巡以内）にアガる。その間に誰かが鳴くと消えます。</td></tr>
+<tr><td>ダブルリーチ</td><td>2翻</td><td>最初の打牌でリーチする。それまでに誰も鳴いていないこと。リーチの1翻とは重ならず、2翻になります。</td></tr>
+</table>
+<p>リーチしてアガった人は、ドラ表示牌の下の牌（<b>裏ドラ表示牌</b>）もめくれます。裏ドラは役ではなくドラなので、1枚につき1翻が足されます。裏ドラはリーチした人だけが見られます。ドラの数え方は<a href="dora.html">ドラの数え方</a>で説明しています。</p>
+
+<h2>リーチのあとにできないこと</h2>
+<ul>
+<li><b>手牌を変えられません。</b>ツモった牌がアガリ牌でなければ、その牌をそのまま切ります（ツモ切り）。</li>
+<li><b>チー・ポン・明カンはできません。</b>暗カンだけは、待ちが変わらないときにできます。待ちが変わる暗カンや、手の形の読み方が変わる暗カンはできません。</li>
+<li><b>アガリ牌を見逃すと、その局はロンできなくなります。</b>リーチ後に一度でも見逃すと、それ以降はツモでしかアガれません。くわしくは<a href="furiten.html">フリテンのルール</a>をどうぞ。</li>
+</ul>
+
+<h2>ノーテンリーチ</h2>
+<p>テンパイしていないのにリーチした場合（ノーテンリーチ）は、ルールによって扱いが分かれます。</p>
+<ul>
+<li>流局のときに手牌を見せて、ノーテンだと分かったら<b>罰符（チョンボ）</b>とするルール。</li>
+<li>流局のときにノーテンの扱いになり、<b>ノーテン罰符を払うだけ</b>のルール。</li>
+</ul>
+<p>ネット麻雀では、テンパイしていないとリーチの操作そのものができないものが多くあります。</p>
+<p>どちらにしても損なので、リーチの前に待ちを確かめるのが大切です。「何待ち？」で手牌を撮れば、テンパイかどうかと待ち牌をその場で確かめられます。</p>
+
+<h2>リーチするか、しないか</h2>
+<p>テンパイしても、リーチをかけずにアガリを待つこと（<b>ダマテン</b>）もできます。どちらがよいかは場面によりますが、次のように考えるのが基本です。</p>
+<ul>
+<li><b>役がない手</b>…リーチしないとロンできないので、リーチします。</li>
+<li><b>待ちがよい手</b>（両面・三面張など）…アガりやすく、リーチの1翻と裏ドラ・一発で点数も上がるので、リーチが向いています。</li>
+<li><b>役があって、すでに点数が高い手</b>…リーチすると周りが警戒して当たり牌を切らなくなるので、ダマテンでロンを待つ考え方もあります。</li>
+</ul>
+<p>リーチすると手を変えられなくなるので、ほかの人のリーチに対して安全な牌を選ぶこともできなくなります。点数を上げる代わりに守りを捨てる、と覚えておくとよいでしょう。</p>
+
+<h2>アプリでリーチを入れる</h2>
+<p>「何待ち？」は、テンパイの形かアガリの形で鳴きがないとき、点数の条件のなかでリーチしたかどうか（しない・リーチ・ダブルリーチ）を聞きます。リーチと答えると、待ち牌ごとの点数にリーチの翻が入ります。一発と裏ドラはアガったあとでないと分からないので、14枚のアガリの形を入れたときだけ聞きます。</p>
+
+<nav class="rel" aria-label="ほかの解説"><div class="rel-h">ほかの解説</div><div class="rel-pn"><a class="rel-prev" href="yaku.html"><small>前へ</small>役の一覧</a><a class="rel-next" href="furiten.html"><small>次へ</small>フリテンのルール</a></div><div class="rel-all"><a href="waits.html">待ちの読み方</a><a href="quiz-basic.html">待ちの練習問題（基本の形）</a><a href="quiz-chinitsu.html">清一色の待ち 練習問題</a><a href="quiz-jihai.html">字牌まじりの待ち 練習問題</a><a href="quiz-nanikiru.html">何切る練習問題（受け入れ枚数）</a><a href="shanten.html">シャンテン数と受け入れ</a><a href="yaku.html">役の一覧</a><a href="furiten.html">フリテンのルール</a><a href="dora.html">ドラの数え方</a><a href="naki.html">鳴き（ポン・チー・カン）のルール</a><a href="fu.html">符の数え方</a><a href="score.html">点数計算のしくみ</a><a href="ryukyoku.html">流局とノーテン罰符</a><a href="sanma.html">三人麻雀のルール</a><a href="glossary.html">麻雀用語集</a><a href="learn.html">解説の一覧</a></div></nav>
+</main>
+<footer class="pf"><div class="pf-in"><nav><a href="features.html">できること</a><a href="help.html">使い方</a><a href="tips.html">きれいに読み取るコツ</a><a href="learn.html">解説の一覧</a><a href="waits.html">待ちの読み方</a><a href="quiz-basic.html">待ちの練習問題（基本の形）</a><a href="quiz-chinitsu.html">清一色の待ち 練習問題</a><a href="quiz-jihai.html">字牌まじりの待ち 練習問題</a><a href="quiz-nanikiru.html">何切る練習問題（受け入れ枚数）</a><a href="shanten.html">シャンテン数と受け入れ</a><a href="yaku.html">役の一覧</a><a href="riichi.html">リーチのルール</a><a href="furiten.html">フリテンのルール</a><a href="dora.html">ドラの数え方</a><a href="naki.html">鳴き（ポン・チー・カン）のルール</a><a href="fu.html">符の数え方</a><a href="score.html">点数計算のしくみ</a><a href="ryukyoku.html">流局とノーテン罰符</a><a href="sanma.html">三人麻雀のルール</a><a href="glossary.html">麻雀用語集</a><a href="faq.html">よくある質問</a><a href="about.html">運営者情報</a><a href="changelog.html">更新履歴</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">免責事項・利用規約</a><a href="./">アプリ</a></nav><div class="pf-sis"><a class="sis-card" href="https://kiroku.nanimachi.net/" target="_blank" rel="noopener"><img src="kiroku-icon-192.png" width="40" height="40" alt="" decoding="async"><span class="sis-t"><span class="sis-n"><b>麻雀記録帳</b><em>姉妹アプリ</em></span><small>持ち点を入れるだけで、<wbr>成績を自動で集計</small></span><svg class="sis-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><small>© 2026 Sakura-ya（桜屋）・何待ち？</small></div></footer>
+</body>
+</html>
