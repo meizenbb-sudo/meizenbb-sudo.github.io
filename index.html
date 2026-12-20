@@ -5672,6 +5672,21 @@ body.sw-on.home-tip-on {
 }
 
 .sis-card,.sis-card:visited,.sis-card:hover{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;text-align:left}.sis-card img{flex:none;display:block;width:40px;height:40px;border-radius:22%}.sis-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}.sis-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sis-n b{font-size:14px;font-weight:800;color:var(--ink)}.sis-n em{font-style:normal;font-size:10px;font-weight:700;line-height:1.6;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:0 7px}.sis-t small{font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}.sis-go{flex:none;width:16px;height:16px;color:var(--muted)}
+
+/* v0.55: 鳴きの入力（牌を1枚タップ → 形を選ぶ）・点数条件の枠を軽く */
+.mk-lead { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
+.mk-q { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.mk-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-opt { display: grid; justify-items: center; gap: 4px; padding: 8px 10px 6px; border: 0; border-radius: 12px; background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); font: inherit; cursor: pointer; }
+.mk-opt b { font-size: 13px; font-weight: 900; }
+.mk-tiles { display: flex; gap: 1px; }
+.mk-opt:active { transform: translateY(1px); }
+.pop .palette .key[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 8px; }
+.mk-none { margin-top: 4px; }
+.su-gear { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; margin-left: auto; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 800; }
+.su-gear svg { width: 17px; height: 17px; }
+.su-gear + .su-edit { margin-left: 0; }
+.su-rs { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 </style>
 <noscript>
   <div class="noscript-note">
@@ -11087,25 +11102,25 @@ const GEAR_SVG =
 
 /** 写真の下（手入力では手牌の上）の「点数条件」の枠。変更・ルール設定 */
 function setupBarHTML(a) {
+  // v0.55: 文字を減らして1行に。説明の文は出さず、答えた内容があるときだけ2行目に出す。ルール設定は歯車のボタンだけ
+  // （既定と違うルールのときだけ中身を添える）。リセットは何か答えてあるときだけ
   const ok = scoreReady();
   const phase = setupPhase(a);
   const answeredAny = Object.keys(state.setup.a).length > 0;
   const st = ok ? 'ok' : answeredAny ? 'edit' : 'none';
   const stLabel = ok ? '設定済' : answeredAny ? '入力中' : '未設定';
-  let line;
-  if (ok || answeredAny) line = `<div class="su-line">${summaryParts(a).join('・') || '（まだ答えていません）'}</div>`;
-  else if (phase) line = '<div class="su-line muted">点数を出すには点数条件を入れます（待ち・シャンテン数は条件なしで出ます）</div>';
-  else if (a && a.hiddenMelds) line = '<div class="su-line muted">手牌の右の「鳴」から鳴いた面子を入れると、点数条件を聞きます</div>';
-  else line = '<div class="su-line muted">手牌が1シャンテン・テンパイ・アガリ形になると、点数条件を聞きます。先に入れておくこともできます</div>';
-  const btnLabel = ok ? '変更' : phase ? '点数を出す' : answeredAny ? '続きを入れる' : '入れる';
+  const line = ok || answeredAny ? `<div class="su-line">${summaryParts(a).join('・') || '（まだ答えていません）'}</div>` : '';
+  const btnLabel = ok ? '変更' : phase ? '点数を出す' : answeredAny ? '続きを入れる' : '先に入れる';
+  const rs = rulesSummary(state.rules);
+  const rsNote = rs === '四人麻雀・符は正規' ? '' : `<small class="su-rs">${rs}</small>`;
   return (
     `<div class="su-bar" data-st="${st}">` +
     `<div class="su-h"><b>点数条件</b><em class="su-st" data-st="${st}">${stLabel}</em>` +
-    `<button type="button" class="su-edit${ok ? '' : ' go'}" data-action="su-open">${btnLabel}</button></div>` +
+    `<button type="button" class="su-gear" data-action="cam-pop" data-pop="settings" aria-label="ルール設定"><span class="su-rules-ic">${GEAR_SVG}</span><span>ルール</span></button>` +
+    `<button type="button" class="su-edit${!ok && (phase || answeredAny) ? ' go' : ''}" data-action="su-open">${btnLabel}</button></div>` +
     line +
-    `<button type="button" class="su-rules" data-action="cam-pop" data-pop="settings"><span class="su-rules-ic">${GEAR_SVG}</span>` +
-    `<span class="su-rules-t"><b>ルール設定</b><small>${rulesSummary(state.rules)}</small></span><i>›</i></button>` +
-    `<div class="su-foot"><button type="button" class="linkish" data-action="setup-reset">点数条件をリセット</button></div>` +
+    rsNote +
+    (answeredAny ? `<div class="su-foot"><button type="button" class="linkish" data-action="setup-reset">点数条件をリセット</button></div>` : '') +
     `</div>`
   );
 }
@@ -13997,14 +14012,13 @@ async function readOnDevice() {
   // 牌が小さく写っていると読み間違えやすいので知らせる
   const tileW = rowSize(r.corners).len / Math.max(1, r.tiles.length);
   if (srcW && tileW < 0.04 * srcW) warnings.push('牌が小さく写っています。手牌が枠いっぱいに入るように撮ると読み取りやすくなります');
-  if (r.source === 'fallback') warnings.push('牌の列を自動で見つけられなかったので、枠の位置で読みました');
-  if (r.source === 'auto-far') warnings.push('枠から離れた位置にあった手牌を読みました');
-  if (r.source === 'roi') warnings.push('枠の中の牌の並びを読みました（牌の背の色が見えないとき）');
+  // v0.55: 読み方の内訳（枠の位置で読んだ・背の色が見えない など）は、使う人がすることがないので出さない
   const unsure = tiles.filter((x) => x == null).length;
   if (unsure) warnings.push(`${unsure}枚は自信がないので「？」にしました。タップして選べます`);
   if (tiles.length !== 13 && tiles.length !== 14) {
     const melded = Number.isInteger((13 - tiles.length) / 3) && tiles.length < 13;
-    warnings.push(`${tiles.length}枚として読みました。${melded ? '鳴いているときは「鳴きを入れる」から面子を足してください' : '多い・少ないときは牌をタップして直せます'}`);
+    // 10枚・7枚・4枚は、すぐ下から鳴きの入力が出るので、同じことを文字では書かない（v0.55）
+    if (!melded) warnings.push(`${tiles.length}枚として読みました。多い・少ないときは牌をタップして直せます`);
   }
   // 三人麻雀の設定で 2〜8萬 を読んだら、設定の見直しを促す（三人麻雀にはない牌なので、まず設定違いを疑う）
   const manzu = tiles.filter((id) => id != null && (isSanmaMissing(tileBase(id)) || id === 34)).length;
@@ -14570,7 +14584,7 @@ function bandHTML(a) {
     if (mediaMessage()) return '';
     // 読み取れなかった理由（手牌が見つからない など）は、お知らせが消えたあともここに残す（v0.35: 下の枠をなくしたため）
     const failed = cam.note && !cam.read ? cam.note : '';
-    return bandHead(failed ? '読み取れず' : '手牌なし', failed || '上の枠に手牌を横一列に入れて読み取ります', failed ? 'warn' : '');
+    return bandHead(failed ? '読み取れず' : '手牌なし', failed || '手の中の牌だけを横一列に入れてください。<b>鳴いた牌は写さなくてOK</b>（あとで1タップで入れます）', failed ? 'warn' : '');
   }
   if (cam.draft) {
     const q = cam.draft.tiles.filter((x) => x == null).length;
@@ -14920,6 +14934,50 @@ function agariDetail(a) {
 }
 
 // ---------- 表示: ポップアップ ----------
+/**
+ * v0.55: 鳴きは「鳴いた牌を1枚タップ → 形を選ぶ」。タップした牌で作れる鳴きの形（ポン・チー・明カン・暗カン）を、
+ * 実際の牌の並びで出す。チーはタップした牌がどこに入る形でもよい（3萬 → 123・234・345萬）
+ */
+function meldOptions(id) {
+  if (isRed(id)) return [];
+  const b = tileBase(id);
+  if (state.rules.sanma && isSanmaMissing(b)) return [];
+  const used = countsOf(allInputTiles());
+  const out = [];
+  if (used[b] <= 1) out.push({ type: 'pon', start: b, label: 'ポン' });
+  if (!state.rules.sanma && b < 27) {
+    for (const s of [b - 2, b - 1, b]) {
+      if (s < 0 || Math.floor(s / 9) !== Math.floor(b / 9) || s % 9 > 6) continue;
+      if (used[s] < 4 && used[s + 1] < 4 && used[s + 2] < 4) out.push({ type: 'chi', start: s, label: 'チー' });
+    }
+  }
+  if (used[b] === 0) {
+    out.push({ type: 'minkan', start: b, label: '明カン' });
+    out.push({ type: 'ankan', start: b, label: '暗カン' });
+  }
+  return out.map((o) => ({ ...o, tiles: makeMeld(o.type, o.start, false).tiles }));
+}
+
+/** 写真の画面で鳴きを1組足す（v0.55: 形を選ぶ方式と、前の「種類→牌」方式で共通） */
+function addCamMeld(type, id) {
+  const meld = makeMeld(type, id, false);
+  if (!meld) return toast('この牌ではその鳴きは作れません');
+  if (state.melds.length >= 4) return toast('鳴きは4組までです');
+  const newNeed = need() - 3;
+  if (handIds().filter((x) => x != null).length > newNeed) {
+    return toast(`鳴き${state.melds.length + 1}組なら手牌は${newNeed}枚です。多い牌をタップして減らしてください`);
+  }
+  snapshot();
+  state.melds.push(meld);
+  if (type !== 'ankan' && state.situation.riichi) toast('鳴きがあるためリーチは計算に含めません');
+  const rest = need() - handIds().filter((x) => x != null).length;
+  const stillShort = rest > 0 && Number.isInteger(rest / 3) && state.melds.length < 4;
+  cam.pop = stillShort ? 'addmeld' : null;
+  cam.meldPick = null;
+  cam.sel = null;
+  return update();
+}
+
 /** 鳴きの種類（既定はポン） */
 function meldType() {
   const t = cam.meldType || 'pon';
@@ -15031,29 +15089,30 @@ function popHTML() {
       return popShell(MELD_LABELS[mm.type], body);
     }
     case 'addmeld': {
-      const t = meldType();
+      // v0.55: 種類を先に選ばない。鳴いた牌を1枚タップすると、その牌で作れる形が牌の並びで出るので、卓に置いた形を選ぶ
       const k = state.melds.length;
       const rest = need() - handIds().filter((x) => x != null).length;
       const total = rest > 0 && Number.isInteger(rest / 3) ? k + rest / 3 : 0; // 枚数から分かる鳴きの組数
-      const lead =
-        rest < 0
-          ? `手牌が${-rest}枚多いので、鳴いた面子を入れると枚数が合います。`
-          : total
-            ? `手牌が${handIds().filter((x) => x != null).length}枚なので、鳴きは${total}組です。${k ? `あと${total - k}組` : '1組ずつ'}入れてください。`
-            : `鳴いた面子（チー・ポン・カン）を入れると、その分だけ手牌の枚数が減ります。`;
-      const types = (state.rules.sanma ? [['pon', 'ポン'], ['minkan', '明カン'], ['ankan', 'アンカン']] : [['chi', 'チー'], ['pon', 'ポン'], ['minkan', '明カン'], ['ankan', 'アンカン']])
-        .map(([v, l]) => `<button type="button" data-action="cam-meld-type" data-value="${v}" aria-pressed="${t === v}">${l}</button>`)
-        .join('');
-      const hint = t === 'chi' ? '順子の一番小さい牌をタップ（3萬 → 345萬）' : `${MELD_LABELS[t]}した牌をタップ`;
-      const now = k ? `<div class="ind-line"><span class="muted">今の鳴き</span>${state.melds.map((m) => tilesInline(m.tiles, 'xxs')).join('　')}</div>` : '';
+      const pick = cam.meldPick;
+      const opts = pick != null ? meldOptions(pick) : [];
+      const lead = rest < 0 ? `手牌が${-rest}枚多いので、鳴いた面子を入れると枚数が合います。` : '鳴いた牌を<b>どれか1枚</b>タップ';
+      const choices = opts.length
+        ? `<div class="mk-q">卓に置いた形は？</div><div class="mk-choices">${opts
+            .map(
+              (o) =>
+                `<button type="button" class="mk-opt" data-action="cam-meld-choose" data-type="${o.type}" data-id="${o.start}"><span class="mk-tiles">${tilesInline(o.tiles, 'sm')}</span><b>${o.label}</b></button>`,
+            )
+            .join('')}</div>`
+        : '';
+      const now = k ? `<div class="ind-line"><span class="muted">入れた鳴き</span>${state.melds.map((m) => tilesInline(m.tiles, 'xxs')).join('　')}</div>` : '';
+      let pal = paletteHTML('cam-meld-pick', (id) => !meldOptions(id).length);
+      if (pick != null) pal = pal.replace(`data-id="${pick}" `, `data-id="${pick}" aria-pressed="true" `);
       const body =
-        `<p class="muted">${lead}</p>` +
-        `<div class="prow"><span class="plabel">種類</span><div class="seg">${types}</div></div>` +
         now +
-        `<p class="muted">${hint}</p>` +
-        paletteHTML('cam-meld-add', (id) => meldKeyDisabled(id, t)) +
-        `<button type="button" class="btn ghost" data-action="cam-pop-close">${k ? 'あとで入れる' : '鳴いていない'}</button>`;
-      return popShell(`<span class="pop-big">鳴き <em>${k + 1}組目</em></span>${total ? `<small class="pop-of">／ 全${total}組</small>` : ''}`, body);
+        pal +
+        `<button type="button" class="btn ghost mk-none" data-action="cam-pop-close">${k ? 'あとで入れる' : '鳴いていない'}</button>`;
+      const fixed = `<p class="mk-lead">${lead}</p>` + choices;
+      return popShell(`<span class="pop-big">鳴き <em>${k + 1}組目</em></span>${total > 1 ? `<small class="pop-of">／ 全${total}組</small>` : ''}`, body, '', fixed);
     }
     case 'demo': {
       const items = DEMOS.map(
@@ -15112,7 +15171,7 @@ function renderMedia() {
   if (!$('cam-photo').hidden) applyPhotoTransform();
   $('cam-rotate').hidden = !(src === 'photo' && cam.photoSize && !cam.busy);
   $('cam-level').hidden = !(src === 'photo' && cam.photoSize && !cam.busy && cam.angle);
-  let label = '手牌を横一列に';
+  let label = '手の中の牌だけ横一列に<small>・鳴いた牌は写さなくてOK</small>';
   // 回している間（角度が 0 でない）は、案内の代わりに枠の左上に角度と「戻す」を出す
   if (src === 'photo' && cam.photoSize) label = cam.read || cam.angle ? '' : '指で動かして枠の中へ<small>・2本指で拡大・回転</small>';
   if (src === 'demo') label = `デモ画像・${(DEMOS.find((x) => x.id === cam.demo) || DEMOS[0]).title}`;
@@ -15122,7 +15181,7 @@ function renderMedia() {
   const land = liveOn && !!landMQ && landMQ.matches;
   setLandCapture(land);
   if (liveOn) lockOrientation(cam.live === 'frozen' && handIds().length ? 'portrait' : 'landscape');
-  if (src === 'live' && cam.live === 'on' && !land) label = '手牌を横一列に<small>・スマホを横にすると近くから撮れます</small>';
+  if (src === 'live' && cam.live === 'on' && !land) label = '手の中の牌だけ横一列に<small>・鳴いた牌は写さなくてOK</small>';
   $('roi-label').innerHTML = label;
   const lh = $('land-hint');
   if (lh) lh.hidden = !(land && cam.read && handIds().length > 0 && !cam.busy);
@@ -15317,6 +15376,17 @@ function handleCamera(el) {
     case 'cam-meld-type':
       cam.meldType = d.value;
       return rerender();
+    case 'cam-meld-pick': {
+      const id = +d.id;
+      const o = meldOptions(id);
+      if (!o.length) return;
+      // 作れる形が1つだけ（もう1枚使っている字牌のポン など）なら、そのまま入れる
+      if (o.length === 1) return addCamMeld(o[0].type, o[0].start);
+      cam.meldPick = cam.meldPick === id ? null : id;
+      return rerender();
+    }
+    case 'cam-meld-choose':
+      return addCamMeld(d.type, +d.id);
     case 'cam-meld-add': {
       const type = meldType();
       const meld = makeMeld(type, +d.id, false);
@@ -15347,10 +15417,12 @@ function handleCamera(el) {
       return deleteEditTile();
     case 'cam-pop':
       cam.pop = cam.pop === d.pop ? null : d.pop;
+      cam.meldPick = null;
       if (cam.pop) state.sheet.mode = null;
       return update();
     case 'cam-pop-close':
       cam.pop = null;
+      cam.meldPick = null;
       return rerender();
     case 'cam-undo':
       return undo();
@@ -15623,7 +15695,7 @@ else init();
 })();
 </script>
 
-<footer class="site-foot"><nav><a href="features.html">できること</a><i>・</i><a href="help.html">使い方</a><i>・</i><a href="daily.html">毎日の1問</a><i>・</i><a href="learn.html">解説</a><i>・</i><a href="glossary.html">用語集</a><i>・</i><a href="about.html">運営者</a><i>・</i><a href="privacy.html">プライバシー</a><i>・</i><a href="terms.html">免責事項</a></nav><a class="sis-card" href="https://kiroku.nanimachi.net/" target="_blank" rel="noopener"><img src="kiroku-icon-192.png" width="40" height="40" alt="" decoding="async"><span class="sis-t"><span class="sis-n"><b>麻雀記録帳</b><em>姉妹アプリ</em></span><small>持ち点を入れるだけで、<wbr>成績を自動で集計</small></span><svg class="sis-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small class="site-ver">v0.54</small></footer>
+<footer class="site-foot"><nav><a href="features.html">できること</a><i>・</i><a href="help.html">使い方</a><i>・</i><a href="daily.html">毎日の1問</a><i>・</i><a href="learn.html">解説</a><i>・</i><a href="glossary.html">用語集</a><i>・</i><a href="about.html">運営者</a><i>・</i><a href="privacy.html">プライバシー</a><i>・</i><a href="terms.html">免責事項</a></nav><a class="sis-card" href="https://kiroku.nanimachi.net/" target="_blank" rel="noopener"><img src="kiroku-icon-192.png" width="40" height="40" alt="" decoding="async"><span class="sis-t"><span class="sis-n"><b>麻雀記録帳</b><em>姉妹アプリ</em></span><small>持ち点を入れるだけで、<wbr>成績を自動で集計</small></span><svg class="sis-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small class="site-ver">v0.55</small></footer>
 </div>
 <section class="about-top" id="about" aria-labelledby="about-h">
 <div class="about-in">
