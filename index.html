@@ -5673,6 +5673,11 @@ body.sw-on.home-tip-on {
 
 .sis-card,.sis-card:visited,.sis-card:hover{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;text-align:left}.sis-card img{flex:none;display:block;width:40px;height:40px;border-radius:22%}.sis-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}.sis-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sis-n b{font-size:14px;font-weight:800;color:var(--ink)}.sis-n em{font-style:normal;font-size:10px;font-weight:700;line-height:1.6;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:0 7px}.sis-t small{font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}.sis-go{flex:none;width:16px;height:16px;color:var(--muted)}
 
+
+/* v0.56: 手入力の鳴き（牌を1枚タップ → 形を選ぶ） */
+.kb-hint { flex-wrap: wrap; }
+.kb-choices { flex-basis: 100%; padding-top: 2px; }
+.kb-grid .key[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 8px; }
 /* v0.55: 鳴きの入力（牌を1枚タップ → 形を選ぶ）・点数条件の枠を軽く */
 .mk-lead { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
 .mk-q { font-size: 12.5px; font-weight: 700; color: var(--muted); }
@@ -12650,12 +12655,10 @@ function handleHome(el) {
 
 
 // キーボードで入れるのは手牌と鳴きだけ。ドラ・裏ドラは上の「点数条件」（写真の画面と同じステップ入力）で表示牌を入れる
+// v0.56: 鳴きは種類ごとのタブをやめて1つに。鳴いた牌を1枚タップ → その牌で作れる形（ポン・チー・カン）から選ぶ（写真の画面と同じ）
 const TARGETS = [
   ['hand', '手牌'],
-  ['chi', 'チー'],
-  ['pon', 'ポン'],
-  ['minkan', '明槓'],
-  ['ankan', '暗槓'],
+  ['meld', '鳴き'],
 ];
 
 const scopeFor = () => allInputTiles();
@@ -12689,6 +12692,7 @@ function keyAvailable(id, used, redsUsed) {
   if (state.rules.sanma && (isSanmaMissing(b) || id === 34)) return false; // 三人麻雀にない牌
   // 赤5は卓によって各色2枚・3枚・全部赤もあるので、ノーマルの5と合わせて4枚までだけ見る
   if (isRed(id) && MELD_TYPES.has(t)) return false;
+  if (t === 'meld') return meldOptions(id).length > 0;
   switch (t) {
     case 'pon': return used[b] <= 1;
     case 'minkan':
@@ -12698,8 +12702,8 @@ function keyAvailable(id, used, redsUsed) {
   }
 }
 
-function addTile(id) {
-  const t = state.target;
+function addTile(id, meldAs = null) {
+  const t = meldAs || state.target;
   const rep = replacingTile();
   const all = rep == null ? scopeFor(t) : withoutOne(scopeFor(t), rep);
   const used = countsOf(all);
@@ -12843,8 +12847,10 @@ function renderTable() {
 }
 
 function renderKeyboard() {
-  const targets = state.rules.sanma ? TARGETS.filter(([k]) => k !== 'chi') : TARGETS;
+  const targets = TARGETS;
+  if (MELD_TYPES.has(state.target)) state.target = 'meld'; // v0.55 までに保存された「チー」「ポン」などのタブ
   if (!targets.some(([k]) => k === state.target)) state.target = 'hand';
+  if (state.target !== 'meld') state.meldPick = null;
   const open = !state.kbFolded;
   $('keyboard').hidden = !open;
   $('kb-open').hidden = open;
@@ -12864,14 +12870,27 @@ function renderKeyboard() {
     else if (state.concealed.length < need()) hint = `左から${c + 1}枚目。実際の並びのまま入れてOK`;
     else if (state.win == null) hint = '次にタップした牌がアガリ牌になります';
     else hint = 'アガリ牌を入れ直します（赤い枠）';
-  } else if (t === 'chi') hint = '順子の一番小さい牌をタップ（3萬 → 345萬）';
+  } else if (t === 'meld') hint = state.meldPick != null ? '卓に置いた形は？' : '鳴いた牌を<b>どれか1枚</b>タップ';
+  else if (t === 'chi') hint = '順子の一番小さい牌をタップ（3萬 → 345萬）';
   else hint = `${MELD_LABELS[t]}した牌をタップ`;
-  const redBtn = MELD_TYPES.has(t)
+  const redBtn = MELD_TYPES.has(t) || t === 'meld'
     ? `<button type="button" class="red-toggle" data-action="meld-red" aria-pressed="${state.meldRed}">赤5入り</button>`
     : replacingTile() != null
       ? '<button type="button" class="del-btn" data-action="hand-del">この牌を消す</button>'
       : '';
-  $('kb-hint').innerHTML = `<span>${hint}</span>${redBtn}`;
+  let choices = '';
+  if (t === 'meld' && state.meldPick != null) {
+    const opts = meldOptions(state.meldPick);
+    if (opts.length)
+      choices = `<div class="mk-choices kb-choices">${opts
+        .map((o) => {
+          const tiles = makeMeld(o.type, o.start, state.meldRed).tiles;
+          return `<button type="button" class="mk-opt" data-action="meld-choose" data-type="${o.type}" data-id="${o.start}"><span class="mk-tiles">${tilesInline(tiles, 'sm')}</span><b>${o.label}</b></button>`;
+        })
+        .join('')}</div>`;
+    else state.meldPick = null;
+  }
+  $('kb-hint').innerHTML = `<span>${hint}</span>${redBtn}${choices}`;
 
   const rep = replacingTile();
   const all = rep == null ? scopeFor(t) : withoutOne(scopeFor(t), rep);
@@ -12880,7 +12899,8 @@ function renderKeyboard() {
   const keys = KEY_ROWS.flatMap((row) =>
     row.map((id) => {
       const ok = keyAvailable(id, used, redsUsed);
-      return `<button type="button" class="key" data-action="key" data-id="${id}" aria-label="${tileLabel(id)}"${ok ? '' : ' disabled'}>${tileHTML(id, { size: 'key' })}</button>`;
+      const picked = t === 'meld' && state.meldPick === id ? ' aria-pressed="true"' : '';
+      return `<button type="button" class="key" data-action="key" data-id="${id}" aria-label="${tileLabel(id)}"${picked}${ok ? '' : ' disabled'}>${tileHTML(id, { size: 'key' })}</button>`;
     }),
   );
   keys.push(
@@ -13099,11 +13119,27 @@ function renderManual(a) {
 function handleManual(el) {
   const d = el.dataset;
   switch (d.action) {
-    case 'key': return addTile(+d.id);
+    case 'key': {
+      if (state.target !== 'meld') return addTile(+d.id);
+      // 鳴き: 作れる形が1つだけならそのまま入れる。2つ以上なら形を選んでもらう（もう一度押すと取り消し）
+      const id = +d.id;
+      const o = meldOptions(id);
+      if (!o.length) return undefined;
+      if (o.length === 1) {
+        state.meldPick = null;
+        return addTile(o[0].start, o[0].type);
+      }
+      state.meldPick = state.meldPick === id ? null : id;
+      return renderKeyboard();
+    }
+    case 'meld-choose':
+      state.meldPick = null;
+      return addTile(+d.id, d.type);
     case 'undo': return undo();
     case 'clear': return clearHand();
     case 'target':
       state.target = d.target;
+      state.meldPick = null;
       state.kbFolded = false;
       return renderKeyboard();
     case 'remove': return removeAt(d.where, +d.index);
@@ -15695,7 +15731,7 @@ else init();
 })();
 </script>
 
-<footer class="site-foot"><nav><a href="features.html">できること</a><i>・</i><a href="help.html">使い方</a><i>・</i><a href="daily.html">毎日の1問</a><i>・</i><a href="learn.html">解説</a><i>・</i><a href="glossary.html">用語集</a><i>・</i><a href="about.html">運営者</a><i>・</i><a href="privacy.html">プライバシー</a><i>・</i><a href="terms.html">免責事項</a></nav><a class="sis-card" href="https://kiroku.nanimachi.net/" target="_blank" rel="noopener"><img src="kiroku-icon-192.png" width="40" height="40" alt="" decoding="async"><span class="sis-t"><span class="sis-n"><b>麻雀記録帳</b><em>姉妹アプリ</em></span><small>持ち点を入れるだけで、<wbr>成績を自動で集計</small></span><svg class="sis-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small class="site-ver">v0.55</small></footer>
+<footer class="site-foot"><nav><a href="features.html">できること</a><i>・</i><a href="help.html">使い方</a><i>・</i><a href="daily.html">毎日の1問</a><i>・</i><a href="learn.html">解説</a><i>・</i><a href="glossary.html">用語集</a><i>・</i><a href="about.html">運営者</a><i>・</i><a href="privacy.html">プライバシー</a><i>・</i><a href="terms.html">免責事項</a></nav><a class="sis-card" href="https://kiroku.nanimachi.net/" target="_blank" rel="noopener"><img src="kiroku-icon-192.png" width="40" height="40" alt="" decoding="async"><span class="sis-t"><span class="sis-n"><b>麻雀記録帳</b><em>姉妹アプリ</em></span><small>持ち点を入れるだけで、<wbr>成績を自動で集計</small></span><svg class="sis-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small class="site-ver">v0.56</small></footer>
 </div>
 <section class="about-top" id="about" aria-labelledby="about-h">
 <div class="about-in">
